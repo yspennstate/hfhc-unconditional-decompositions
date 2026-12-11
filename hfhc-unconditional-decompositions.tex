@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\lowdens}{\underline{\operatorname{dens}}}
+\DeclareMathOperator{\Lip}{Lip}
+
+\title{Hereditarily frequently hypercyclic operators on spaces with an unconditional Schauder decomposition}
+\newcommand{\e}{\mathrm e}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every separable complex Banach space with an unconditional Schauder decomposition into infinitely many
+nonzero subspaces supports a chaotic hereditarily frequently hypercyclic operator. This answers a question of
+Bayart, Grivaux, Matheron and Menet, who proved the corresponding statement for upper density. The operator is a diagonal
+operator plus a small backward shift on blocks of the decomposition, as in the construction of chaotic frequently
+hypercyclic operators by De la Rosa, Frerick, Grivaux and Peris. Its unimodular eigenvalues fill a Cantor set
+carrying a measure whose arcs of length $2\pi/N$ have mass $O((\log N)^{-1/2})$. This bound makes the return averages of
+the associated Gaussian orbit concentrate along dyadic times, so that a typical orbit enters each prescribed open set
+along a subset of positive lower density of each prescribed set of times.
+\end{abstract}
+
+\section{Introduction}
+
+Let $T$ be a bounded operator on a separable Banach space $X$. For $x\in X$ and $U\subset X$ write
+$\mathcal N_T(x,U)=\{m\in\NN:T^mx\in U\}$, where $\NN=\{1,2,\dots\}$, and let
+$\lowdens A=\liminf_{N\to\infty}|A\cap[1,N]|/N$ be the lower density of $A\subset\NN$. The operator $T$ is
+frequently hypercyclic if some $x$ has $\lowdens\mathcal N_T(x,U)>0$ for every nonempty open $U$ \cite{BG06}.
+Bayart, Grivaux, Matheron and Menet introduced a hereditary version \cite[Definition~1.2]{BGMM}: $T$ is
+\emph{hereditarily frequently hypercyclic} if for every countable family of pairs $(A_j,U_j)$, where
+$\lowdens A_j>0$ and $U_j$ is nonempty and open, there is $x\in X$ with
+\[
+ \lowdens\bigl(\mathcal N_T(x,U_j)\cap A_j\bigr)>0\qquad\text{for every }j .
+\]
+If $T_1$ and $T_2$ are frequently hypercyclic and one of them is hereditarily frequently hypercyclic, then
+$T_1\oplus T_2$ is frequently hypercyclic \cite[Observation~1.3]{BGMM}; this was the motivation for the definition.
+Every operator satisfying the Frequent Hypercyclicity Criterion is hereditarily frequently hypercyclic
+\cite[Theorem~2.1]{BGMM}.
+
+An unconditional Schauder decomposition of $X$ is a sequence $(Z_k)$ of nonzero closed subspaces such that every
+$x\in X$ has a unique expansion $x=\sum_kz_k$ with $z_k\in Z_k$, convergent in every order. De la Rosa, Frerick,
+Grivaux and Peris proved that every complex separable infinite-dimensional Banach space with such a decomposition
+supports an operator that is chaotic and frequently hypercyclic \cite[Theorem~1.2]{DFGP}. Using that operator and its perfectly
+spanning set of unimodular eigenvectors, Bayart, Grivaux, Matheron and Menet proved that these spaces support a
+hereditarily $\mathcal U$-frequently hypercyclic operator \cite[Corollary~3.23]{BGMM}. This is the analogue for upper
+density. They asked whether the lower-density version holds \cite[Question~9.26]{BGMM}:
+\begin{quote}
+On which spaces $X$ is it possible to find hereditarily frequently hypercyclic operators? Is it possible at least on
+any complex Banach space admitting an unconditional Schauder decomposition?
+\end{quote}
+We answer the second question. An operator is chaotic if it has a dense orbit and a dense set of periodic
+points.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a separable complex Banach space with an unconditional Schauder decomposition into infinitely many
+nonzero closed subspaces. Then $X$ supports a chaotic hereditarily frequently hypercyclic operator $T$. Moreover, $T$ has an
+invariant Gaussian probability measure $\nu$ with full support such that, for every fixed countable family
+$(A_j,U_j)$ as above, $\nu$-almost every $x$ satisfies $\lowdens(\mathcal N_T(x,U_j)\cap A_j)>0$ for all $j$.
+\end{theorem}
+
+The operator is of the type used in \cite[Sections~2 and~3]{DFGP}: a diagonal operator on blocks of the decomposition plus a
+backward shift with small weights. What changes is the choice of the diagonal entries. Frequent hypercyclicity
+follows from an invariant measure and the ergodic theorem, which give the right density of returns along the full set
+of times, but not along a prescribed set $A$ of positive lower density. For that we need the return averages along
+$A$ to be close to their means, with a quantitative error.
+
+On a separable complex Hilbert space, He constructed a chaotic hereditarily frequently hypercyclic operator that is
+not topologically mixing \cite{HeR}, and a hereditarily frequently hypercyclic operator whose only periodic point is
+zero \cite{HeZ}, answering questions from \cite[Section~9]{BGMM}. The operator of \cite{HeR} is multiplication by
+$\e^{2\pi\mathrm it}$ on the closed span, in the Sobolev space $H^{-1}(\TT)$, of point masses at the points of a compact set carrying a measure $\nu_0$ with
+$\nu_0(B(t,\rho))\le C\rho^\alpha$. This bound controls Ces\`aro sums of the covariances of the associated Gaussian
+orbit, and Chebyshev's inequality then gives the law of orbit averages along a fixed set of times. We follow the same
+scheme. The difference lies in the eigenvector fields. For an operator of the type in \cite{DFGP} they are series whose
+convergence requires each eigenvalue to lie extremely close to earlier diagonal entries. In our construction this
+makes the set of eigenvalues so thin that arcs of length $2\pi/N$ carry mass of order $(\log N)^{-1/2}$. A
+variance bound of that order is not summable along any sequence of times with bounded ratios. We therefore use the
+fact that the averages are Lipschitz functions of a Gaussian vector, with Lipschitz constant controlled by the largest
+mass of an arc of length $2\pi/N$ (Lemma~\ref{lem:analysis}). The Gaussian concentration inequality of Tsirelson,
+Ibragimov and Sudakov \cite{TIS} then gives deviations of order $\exp(-c\sqrt{\log N})$, which is summable along
+$N=2^k$. Invariant Gaussian measures built from unimodular eigenvector
+fields go back to Bayart and Grivaux \cite{BG06}. Bayart and Matheron related mixing properties of such measures to
+small subsets of the circle \cite{BM16}, and Grivaux and Matheron studied invariant measures of frequently hypercyclic
+operators in general \cite{GM14}. For background on linear dynamics see \cite{BMbook,GEP}.
+
+Section~\ref{sec:op} builds the operator and its eigenvector fields, Section~\ref{sec:gauss} the Gaussian orbit and
+its invariant measure, and Section~\ref{sec:conc} proves the concentration and Theorem~\ref{thm:main}.
+Section~\ref{sec:open} lists open problems.
+
+\section{The operator and its eigenvector fields}\label{sec:op}
+
+\emph{Blocks.} Since the decomposition has infinitely many terms, we may partition its index set into infinitely many
+infinite sets and group the terms accordingly. This gives an unconditional decomposition $X=\bigoplus_{n\ge0}X_n$ into
+infinitely many infinite-dimensional closed subspaces. Let $P_n$ be the coordinate projections. Unconditionality gives a
+constant $C_{\mathrm u}$ such that
+\begin{equation}\label{eq:K}
+ \Bigl\|\sum_n\mu_nP_nx\Bigr\|\le C_{\mathrm u}\sup_n|\mu_n|\,\|x\|
+\end{equation}
+for every bounded complex sequence $(\mu_n)$. Indeed, the space of sequences $(x_n)$, $x_n\in X_n$, whose sum converges
+unconditionally is complete for the norm $\sup_F\|\sum_{n\in F}x_n\|$ over finite sets $F$, and summation is a bounded
+bijection from it onto $X$, so its inverse is bounded by the open mapping theorem. This bounds all projections
+$\sum_{n\in F}P_n$ by one constant, a multiplier with values in $[0,1]$ is an average of such projections over its level
+sets, and a complex multiplier is a combination of four of these. In particular $D_\mu x=\sum_n\mu_nP_nx$ is bounded.
+
+\emph{Biorthogonal systems.} In each $X_n$ we choose unit vectors $x_{i,n}$ and functionals $f_{i,n}\in X_n^*$,
+$i\ge0$, with $f_{i,n}(x_{j,n})=\delta_{ij}$, dense linear span, and $\|f_{i,n}\|\le2^i$. Suppose the first $i$ pairs
+are chosen and let $Q=\sum_{j<i}f_{j,n}(\cdot)x_{j,n}$, so $\|Q\|\le\sum_{j<i}2^j=2^i-1$. Take the first element $y$ of a
+fixed dense sequence of $X_n$ that is not in the span of $x_{0,n},\dots,x_{i-1,n}$; it exists since $X_n$ is
+infinite-dimensional. Put $x_{i,n}=(I-Q)y/\|(I-Q)y\|$ and $f_{i,n}=\psi\circ(I-Q)$, where $\psi$ is a norm-one
+functional with $\psi(x_{i,n})=1$. Then $\|f_{i,n}\|\le1+\|Q\|\le2^i$, $f_{i,n}$ vanishes on the earlier vectors, and the
+earlier functionals vanish on $x_{i,n}$ because $f_{j,n}\circ(I-Q)=0$. Every element of the dense sequence lies in the
+final span.
+
+\emph{The operator.} Put $w_{i,n}=4^{-i-1}(n+1)^{-2}$ and
+\[
+ Bx=\sum_{i,n\ge0}w_{i,n}\,f_{i,n+1}(P_{n+1}x)\,x_{i,n}.
+\]
+The series converges in operator norm, since $\|f_{i,n+1}\circ P_{n+1}\|\le C_{\mathrm u}2^i$ and
+$\sum_{i,n}2^iw_{i,n}<\infty$. We set $T=D_\mu+B$, with $(\mu_n)$ chosen below; then $Tx_{i,0}=\mu_0x_{i,0}$ and
+$Tx_{i,n+1}=\mu_{n+1}x_{i,n+1}+w_{i,n}x_{i,n}$.
+
+\emph{The Cantor set.} Write $\e(t)=\e^{2\pi\mathrm it}$ for $t\in\mathbb R$. Let $r_k=2^{-24\cdot4^k}$ for
+$k\ge0$. Start from the interval $[0,r_0]$ and, in each interval of level $k$, keep the two closed subintervals of
+length $r_{k+1}$ at its two ends. Let $K_0\subset[0,r_0]$ be the intersection of the retained unions, $K=\e(K_0)\subset\TT$,
+and $\sigma$ the probability measure on $K$ that gives mass $2^{-k}$ to the image of each of the $2^k$ intervals of
+level $k$. Each point of $K_0$ is the intersection of the intervals containing it, all of positive mass, so
+$\operatorname{supp}\sigma=K$. For $k\ge1$, two intervals of level $k$ are separated by at least $r_{k-1}-2r_k>r_k$.
+Hence an interval of length $r\in(r_{k+1},r_k]$ meets at most one interval of level $k$ and has mass at most
+$2^{-k}$; and $\log(1/r)<24\log2\cdot4^{k+1}$ gives $2^{-k}\le C(\log(1/r))^{-1/2}$. An arc of $\TT$ of length
+$2\pi/N$ is the image under $\e$ of an interval of length $1/N$. Therefore
+\begin{equation}\label{eq:mass}
+ M_N:=\sup_{|J|=2\pi/N}\sigma(J)\le C_0\,(\log(N+1))^{-1/2}\qquad(N\ge1),
+\end{equation}
+the supremum being over arcs $J$ of length $2\pi/N$, with an absolute constant $C_0$ (intervals longer than $r_0$ are
+covered by enlarging it).
+
+\emph{The diagonal.} The left endpoint of an interval of level $k$ is the left endpoint of one of its intervals of
+every later level, so it lies in $K_0$. Enumerate these left endpoints without repetition as $(a_n)_{n\ge0}$, so that
+for each $k$ the first $2^k$ terms are the left endpoints of the intervals of level $k$, and put $\mu_n=\e(a_n)$. The
+$\mu_n$ are distinct since $K_0\subset[0,1)$. Each $a_n$ is a finite sum of numbers $r_j-r_{j+1}$, hence a dyadic
+rational, so each $\mu_n$ is a root of unity. This defines $T=D_\mu+B$.
+
+\emph{Eigenvector fields.} For $\lambda\in K$ and $i\ge0$ let
+\[
+ p_{i,0}(\lambda)=1,\qquad p_{i,n}(\lambda)=\prod_{q=0}^{n-1}\frac{\lambda-\mu_q}{w_{i,q}}\quad(n\ge1),
+\]
+Fix $i$ and let $2^k\le n<2^{k+1}$ with $k\ge i$, and write $\lambda=\e(t)$ with $t\in K_0$. One of
+$a_0,\dots,a_{n-1}$ is the left endpoint of the interval of level $k$ containing $t$. Since
+$|\e(t)-\e(s)|\le2\pi|t-s|$, one factor of the numerator has modulus at most $2\pi r_k$, and the others have modulus at
+most $2\pi r_0<1$. Since
+\[
+ \log_2\prod_{q<n}w_{i,q}^{-1}\le n\bigl(2(i+1)+2\log_2n\bigr)\le4(k+1)n\le8\cdot4^k
+\]
+and $n<2^{k+1}\le16\cdot4^k-3$, we get $\sup_K|p_{i,n}|\le2\pi\cdot2^{8\cdot4^k-24\cdot4^k}\le2^{-n}$. Hence
+\[
+ s_i:=\sum_{n\ge0}\sup_K|p_{i,n}|<\infty,\qquad E_i(\lambda):=\sum_{n\ge0}p_{i,n}(\lambda)x_{i,n},
+\]
+the series converging uniformly on $K$, so $E_i\colon K\to X$ is continuous. The identity
+$w_{i,n}p_{i,n+1}=(\lambda-\mu_n)p_{i,n}$ gives $TE_i(\lambda)=\lambda E_i(\lambda)$. For $\lambda=\mu_j$ the series stops
+at $n=j$ and the coefficient of $x_{i,j}$ is $\prod_{q<j}(\mu_j-\mu_q)/w_{i,q}\ne0$; by induction on $j$, every $x_{i,j}$
+lies in the span of $\{E_i(\mu_l):l\le j\}$, so the vectors $E_i(\mu_l)$, $i,l\ge0$, span a dense subspace of $X$.
+If $\mu_l^q=1$ then $T^qE_i(\mu_l)=E_i(\mu_l)$, and a finite combination of such vectors is periodic. Hence $T$ has a
+dense set of periodic points.
+
+\section{A Gaussian orbit}\label{sec:gauss}
+
+Let $H=L^2(\sigma)$, with inner product $\langle f,g\rangle=\int f\overline g\,d\sigma$, and fix an orthonormal basis
+$(h_\ell)_{\ell\ge0}$. Let $g_{i,\ell}$, $i,\ell\ge0$, be independent standard complex Gaussian variables
+$(a+\mathrm ib)/\sqrt2$, with $a,b$ independent standard real Gaussians, and put
+\[
+ G_i(f)=\sum_{\ell\ge0}g_{i,\ell}\langle f,h_\ell\rangle\quad(f\in H),\qquad
+ c_i=\frac{2^{-i}}{1+s_i},\qquad S=\sum_ic_is_i\le2 .
+\]
+The series converges in mean square, $\EE G_i(f)\overline{G_i(g)}=\langle f,g\rangle$ and $\EE G_i(f)G_i(g)=0$. Writing
+$\lambda$ also for the identity function on $K$, define
+\begin{equation}\label{eq:orbit}
+ Y_m=\sum_{i,n\ge0}c_i\,G_i(\lambda^mp_{i,n})\,x_{i,n}\qquad(m\ge0).
+\end{equation}
+Since $\EE|G_i(\lambda^mp_{i,n})|\le\|p_{i,n}\|_H\le\sup_K|p_{i,n}|$, the sum of the norms of the terms has expectation
+at most $S$, so the series converges absolutely almost surely and in $L^1$. Applying $T$ term by term and using the
+identity for $p_{i,n}$ gives $TY_m=Y_{m+1}$ for all $m$ almost surely. Multiplication by $\lambda^m$ is unitary on $H$,
+so it preserves the covariances above; as the families $(G_i)_i$ are independent, $Y_m$ has the same law $\nu$ as $Y_0$
+for every $m$. Thus $\nu$ is a $T$-invariant probability measure, and every continuous linear functional of $Y_0$ is a
+centered complex Gaussian variable.
+
+\emph{Full support.} Let $v_{i,\ell}=c_i\int_KE_i(\lambda)\overline{h_\ell(\lambda)}\,d\sigma(\lambda)$, a Bochner integral.
+Truncating \eqref{eq:orbit} to $i,\ell\le L$ gives a vector $Y_{m,L}$, and $Y_{0,L}=\sum_{i,\ell\le L}g_{i,\ell}v_{i,\ell}$.
+For each $m$, $Y_{m,L}\to Y_m$ in $L^1$ as $L\to\infty$, and $Y_0-Y_{0,L}$ is independent of $(g_{i,\ell})_{i,\ell\le L}$. If a
+continuous linear functional vanishes on every $v_{i,\ell}$, then it vanishes on $E_i(\lambda)$ for $\sigma$-almost every
+$\lambda$, hence for every $\lambda\in K=\operatorname{supp}\sigma$ by continuity, hence on $X$. So the $v_{i,\ell}$ span a
+dense subspace. Given a finite combination $u$ of them and $\varepsilon>0$, choose $L$ with $u$ in the span of
+$(v_{i,\ell})_{i,\ell\le L}$ and $\EE\|Y_0-Y_{0,L}\|<\varepsilon/4$. With positive probability $\|Y_{0,L}-u\|<\varepsilon/2$,
+and, independently, $\|Y_0-Y_{0,L}\|<\varepsilon/2$ with probability at least $1/2$. Hence $\nu$ gives positive mass to
+every ball, that is, $\nu$ has full support.
+
+\section{Concentration of return averages}\label{sec:conc}
+
+We show that averages of a Lipschitz function along the orbit $(Y_m)$, restricted to a set of times $A$, are close to
+their means at the times $N=2^k$. The first step is an estimate for the spectral measure $\sigma$.
+
+\begin{lemma}\label{lem:analysis}
+There is an absolute constant $C$ such that for all $N\ge1$ and $b\in H$,
+\[
+ \frac1N\sum_{m=1}^N\Bigl|\int_K\lambda^mb(\lambda)\,d\sigma(\lambda)\Bigr|^2\le CM_N\|b\|_H^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P(t)=\sum_{m=1}^Na_me^{\mathrm imt}$. Cut the circle into $N$ arcs $J$ of length $h=2\pi/N$. On each $J$ there is
+a point $t_0$ with $|P(t_0)|^2\le h^{-1}\int_J|P|^2$, and $|P(t)-P(t_0)|^2\le h\int_J|P'|^2$ for $t\in J$ by
+Cauchy--Schwarz. Hence $\sup_J|P|^2\le2h^{-1}\int_J|P|^2+2h\int_J|P'|^2$, and since $\sigma(J)\le M_N$,
+\[
+ \int|P|^2d\sigma\le M_N\Bigl(\frac2h\int_0^{2\pi}|P|^2+2h\int_0^{2\pi}|P'|^2\Bigr)
+ \le M_N\bigl(2N+8\pi^2N\bigr)\sum_m|a_m|^2,
+\]
+using $\int_0^{2\pi}|P|^2=2\pi\sum|a_m|^2$ and $\int_0^{2\pi}|P'|^2\le2\pi N^2\sum|a_m|^2$. By Cauchy--Schwarz in $H$,
+\[
+ \Bigl|\sum_ma_m\int\lambda^mb\,d\sigma\Bigr|^2=\Bigl|\int Pb\,d\sigma\Bigr|^2\le CNM_N\|b\|_H^2\sum_m|a_m|^2,
+\]
+and taking the supremum over $(a_m)$ with $\sum|a_m|^2=1$ proves the lemma.
+\end{proof}
+
+Fix $A\subset\NN$ and a Lipschitz function $\phi\colon X\to[0,1]$, and let
+\[
+ F_N=\frac1N\sum_{m\in A\cap[1,N]}\phi(Y_m),
+\]
+and $F_{N,L}$ the same average with $Y_{m,L}$ in place of $Y_m$. The truncated average is a function of the finitely
+many variables $g_{i,\ell}$, $i,\ell\le L$; we bound its Lipschitz constant. Replace these variables by deterministic
+inputs $z=(z_{i,\ell})$ and $z'$, and put $b_i=\sum_{\ell\le L}(z_{i,\ell}-z'_{i,\ell})\overline{h_\ell}$, so that
+$\|b_i\|_H\le\|z-z'\|_2$. The difference of the two orbit vectors at time $m$ is
+$\sum_{i\le L,n}c_i\bigl(\int_K\lambda^mp_{i,n}b_i\,d\sigma\bigr)x_{i,n}$. Cauchy--Schwarz in $m$ and
+Lemma~\ref{lem:analysis} applied to $p_{i,n}b_i$ give
+\[
+ |F_{N,L}(z)-F_{N,L}(z')|\le\Lip(\phi)\sqrt{CM_N}\sum_{i\le L,\,n\ge0}c_i\sup_K|p_{i,n}|\,\|b_i\|_H
+ \le\Lip(\phi)\,S\sqrt{CM_N}\,\|z-z'\|_2 .
+\]
+In terms of the real coordinates $(a,b)$ of the $g_{i,\ell}$ the Lipschitz constant is no larger, since
+$|z-z'|^2=\frac12(|a-a'|^2+|b-b'|^2)$. The Gaussian concentration inequality for Lipschitz functions about their mean \cite{TIS}
+(see also \cite{Led}) gives, for $\varepsilon>0$,
+\[
+ \PP\bigl(|F_{N,L}-\EE F_{N,L}|>\varepsilon\bigr)\le2\exp\Bigl(-\frac{\varepsilon^2}{2C\Lip(\phi)^2S^2M_N}\Bigr).
+\]
+As $L\to\infty$, $F_{N,L}\to F_N$ in $L^1$ for each $N$, since $\phi$ is Lipschitz and $Y_{m,L}\to Y_m$ in $L^1$. Applying
+the bound with $\varepsilon/2$ and letting $L\to\infty$,
+\begin{equation}\label{eq:conc}
+ \PP\bigl(|F_N-\EE F_N|>\varepsilon\bigr)\le2\exp\Bigl(-\frac{\varepsilon^2}{8C\Lip(\phi)^2S^2M_N}\Bigr).
+\end{equation}
+At $N=2^k$, \eqref{eq:mass} bounds the right side by $2\exp(-c_\varepsilon\sqrt k)$ with $c_\varepsilon>0$, which is
+summable in $k$. By the Borel--Cantelli lemma, applied with $\varepsilon=1/j$ for each $j$,
+\begin{equation}\label{eq:BC}
+ F_{2^k}-\EE F_{2^k}\to0\qquad\text{almost surely as }k\to\infty .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $(A_j,U_j)$ be a countable family with $\lowdens A_j=\delta_j>0$ and $U_j$ nonempty and open. For each $j$ choose a
+Lipschitz function $\phi_j\colon X\to[0,1]$ with $\phi_j\le\mathbf 1_{U_j}$ that is positive on a ball, and let
+$\eta_j=\int\phi_j\,d\nu$, which is positive because $\nu$ has full support. By invariance,
+$\EE F_N=\eta_j|A_j\cap[1,N]|/N$ for the average $F_N$ built from $A_j$ and $\phi_j$, so \eqref{eq:BC} gives
+$\liminf_kF_{2^k}\ge\eta_j\delta_j$ almost surely. For $2^k\le N<2^{k+1}$, since $\phi_j\ge0$ and $\phi_j\le\mathbf1_{U_j}$,
+\[
+ \frac{|\{m\in A_j\cap[1,N]:T^mY_0\in U_j\}|}{N}\ge\frac{2^k}{N}F_{2^k}\ge\frac12F_{2^k}.
+\]
+Hence $\lowdens(\mathcal N_T(Y_0,U_j)\cap A_j)\ge\eta_j\delta_j/2$ almost surely, for every $j$ at once since the family is
+countable. So $\nu$-almost every $x$ satisfies the conclusion, and in particular such an $x$ exists. Taking every
+$A_j=\NN$ and letting $U_j$ run through a countable base of open sets gives a dense orbit; with the dense set of
+periodic points found in Section~\ref{sec:op}, $T$ is chaotic.
+\end{proof}
+
+\begin{remark}
+The only property of $\sigma$ used in Section~\ref{sec:conc} is that $\sum_k\exp(-c/M_{2^k})<\infty$ for every $c>0$.
+No decay of the Fourier coefficients of $\sigma$ is used, only the averaged estimate of Lemma~\ref{lem:analysis};
+in fact $\sigma$ has no such decay, since $|\lambda^{q_k}-1|\le2\pi r_{k+1}/r_k$ on $K$ for $q_k=1/r_k$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item The first half of \cite[Question~9.26]{BGMM} remains: on which spaces are there hereditarily frequently
+hypercyclic operators? In particular, is there a space that supports a frequently hypercyclic operator but no
+hereditarily frequently hypercyclic one \cite[Question~9.27]{BGMM}? Our construction needs the bounded multipliers
+\eqref{eq:K}, for a whole sequence of blocks, to make $D_\mu$ bounded, so it gives nothing on a space without an
+unconditional Schauder decomposition.
+
+\item Real Banach spaces. De la Rosa, Frerick, Grivaux and Peris show that the real space of Gowers with an
+unconditional basis supports no chaotic operator \cite[Theorem~4.1]{DFGP}, and leave the corresponding question for
+frequent hypercyclicity open \cite[Section~1]{DFGP}. Our operator has complex eigenvalues on a Cantor subset of the circle,
+and the Gaussian measure is complex. Does every real separable Banach space with an unconditional Schauder
+decomposition support a hereditarily frequently hypercyclic operator? A real version would need eigenvector fields
+coming in conjugate pairs and a real Gaussian measure, and the space would have to carry the complexified operator.
+
+\item Is the operator $T$ topologically mixing? The operator of \cite{HeR} is uniformly rigid, hence not mixing. For
+$q_k=1/r_k$, every point of $K_0$ lies within $r_{k+1}$ of a multiple of $r_k$, so $|\lambda^{q_k}-1|\le2\pi r_{k+1}/r_k$
+on $K$ and $\|T^{q_k}E_i(\lambda)-E_i(\lambda)\|\le2\pi s_ir_{k+1}/r_k$. Thus $T^{q_k}x\to x$ for every $x$ in a dense
+subspace. If $\sup_k\|T^{q_k}\|<\infty$ this holds on all of $X$ and $T$ is not mixing, but the construction gives no
+bound on the powers of $T$.
+
+\item What is the largest admissible arc mass? The argument needs $\sum_k\exp(-c/M_{2^k})<\infty$ for every $c>0$, which
+allows $M_N$ of order $(\log N)^{-\alpha}$ for any $\alpha>0$, but not $M_N$ bounded below. Can a measure with
+$M_N\to0$ arbitrarily slowly be used if the concentration step is replaced by a second-moment bound and a sparser
+sequence of times?
+
+\item Is there a quantitative version: for a given set $A$ of lower density $\delta$, what is the best lower bound for
+$\lowdens(\mathcal N_T(x,U)\cap A)$ along $\nu$-typical orbits? The proof gives $\eta\delta/2$, with $\eta=\nu(U)$ up to the
+choice of the bump function; the factor $\frac12$ comes only from interpolating between dyadic times.
+\end{enumerate}
+
+\section*{Code and data availability}
+The paper uses no code or data beyond the source files, which are at
+\url{https://github.com/yspennstate/hfhc-unconditional-decompositions}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BG06}
+F.~Bayart and S.~Grivaux, Frequently hypercyclic operators, Trans. Amer. Math. Soc. 358 (2006), 5083--5117.
+
+\bibitem{BGMM}
+F.~Bayart, S.~Grivaux, \'E.~Matheron and Q.~Menet, Hereditarily frequently hypercyclic operators and disjoint
+frequent hypercyclicity, Ergodic Theory Dynam. Systems 45 (2025), 3021--3072, doi:10.1017/etds.2025.13; arXiv:2409.07103. Numbering of
+statements as in the arXiv version.
+
+\bibitem{BM16}
+F.~Bayart and \'E.~Matheron, Mixing operators and small subsets of the circle, J. Reine Angew. Math. 715 (2016),
+75--123.
+
+\bibitem{BMbook}
+F.~Bayart and \'E.~Matheron, \emph{Dynamics of Linear Operators}, Cambridge Tracts in Mathematics 179, Cambridge
+University Press, 2009.
+
+\bibitem{DFGP}
+M.~De la Rosa, L.~Frerick, S.~Grivaux and A.~Peris, Frequent hypercyclicity, chaos, and unconditional Schauder
+decompositions, Israel J. Math. 190 (2012), 389--399.
+
+\bibitem{GM14}
+S.~Grivaux and \'E.~Matheron, Invariant measures for frequently hypercyclic operators, Adv. Math. 265 (2014),
+371--427.
+
+\bibitem{GEP}
+K.-G.~Grosse-Erdmann and A.~Peris Manguillot, \emph{Linear Chaos}, Universitext, Springer, London, 2011.
+
+\bibitem{HeZ}
+Z.~He, A hereditarily frequently hypercyclic operator with only the zero periodic point, Zenodo, 2026,
+doi:10.5281/zenodo.24767639.
+
+\bibitem{HeR}
+Z.~He, A uniformly rigid chaotic operator with hereditary frequent hypercyclicity, Zenodo, 2026,
+doi:10.5281/zenodo.24799184.
+
+\bibitem{Led}
+M.~Ledoux, \emph{The Concentration of Measure Phenomenon}, Mathematical Surveys and Monographs 89, American
+Mathematical Society, Providence, RI, 2001.
+
+\bibitem{TIS}
+B.~S.~Tsirelson, I.~A.~Ibragimov and V.~N.~Sudakov, Norms of Gaussian sample functions, in: Proceedings of the
+Third Japan--USSR Symposium on Probability Theory, Lecture Notes in Math. 550, Springer, Berlin, 1976, 20--41.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which \cite[Question~9.26]{BGMM} was taken. An OpenAI Codex session (model
+gpt-6.2-sol) produced the construction and the proof: the Cantor measure with the arc-mass bound \eqref{eq:mass}, the
+averaged Fourier estimate of Lemma~\ref{lem:analysis} and the concentration argument of Section~\ref{sec:conc}; it also
+ran exact finite checks of the Cantor geometry and of the eigenvector identities. A second Codex session of the same
+model, given only the statement and the proof, audited it line by line, rederived the Fourier estimate by a second
+method, and asked for the hypothesis of infinitely many blocks to be stated. Claude Opus 5.5 (Anthropic) checked the
+proof again, checked the statements cited from \cite{BGMM,DFGP,HeR} against their sources, added the periodic points,
+and wrote the present text and the open problems; a second Claude Opus 5.5 session read the text independently. These checks are not a
+formal verification; no proof assistant was used. The construction of the operator follows De la Rosa, Frerick,
+Grivaux and Peris \cite{DFGP}, the use of invariant Gaussian measures follows Bayart and Grivaux \cite{BG06}, and the
+control of averages along a fixed set of times by the mass of short arcs follows He \cite{HeR}. The new parts are the
+thin Cantor set of Section~\ref{sec:op} and the concentration argument of Section~\ref{sec:conc}. The
+human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\end{document}
