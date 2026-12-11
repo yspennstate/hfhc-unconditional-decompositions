@@ -1,6 +1,10 @@
 # Hereditarily frequently hypercyclic operators on spaces with an unconditional Schauder decomposition
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25093067.svg)](https://doi.org/10.5281/zenodo.25093067)
+
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25093067
 
 We prove that every separable complex Banach space with an unconditional Schauder decomposition into infinitely many
 nonzero subspaces supports a chaotic hereditarily frequently hypercyclic operator. This answers a question of
