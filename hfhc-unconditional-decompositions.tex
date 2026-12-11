@@ -59,7 +59,12 @@ Grivaux and Peris proved that every complex separable infinite-dimensional Banac
 supports an operator that is chaotic and frequently hypercyclic \cite[Theorem~1.2]{DFGP}. Using that operator and its perfectly
 spanning set of unimodular eigenvectors, Bayart, Grivaux, Matheron and Menet proved that these spaces support a
 hereditarily $\mathcal U$-frequently hypercyclic operator \cite[Corollary~3.23]{BGMM}. This is the analogue for upper
-density. They asked whether the lower-density version holds \cite[Question~9.26]{BGMM}:
+density. They also proved that $T$ is hereditarily frequently hypercyclic if it has a countable family of unimodular
+eigenvector fields that is spanning with respect to Lebesgue measure on the circle, and either $X$ has type $2$ or $X$
+has type $p$ and the fields are $\alpha$-H\"older with $\alpha>1/p-1/2$ \cite[Theorem~3.1]{BGMM}; the proof goes through
+a theorem of Conze on averages along sets of positive density. Corollary~3.23 is obtained instead from the perfectly
+spanning eigenvectors of the operator of \cite{DFGP}, which need not satisfy these conditions. The eigenvector fields
+used below are defined only on a Cantor set of Lebesgue measure zero, and no condition on the type of $X$ is needed. They asked whether the lower-density version holds \cite[Question~9.26]{BGMM}:
 \begin{quote}
 On which spaces $X$ is it possible to find hereditarily frequently hypercyclic operators? Is it possible at least on
 any complex Banach space admitting an unconditional Schauder decomposition?
@@ -405,8 +410,8 @@ project and its list of problems, from which \cite[Question~9.26]{BGMM} was take
 gpt-6.2-sol) produced the construction and the proof: the Cantor measure with the arc-mass bound \eqref{eq:mass}, the
 averaged Fourier estimate of Lemma~\ref{lem:analysis} and the concentration argument of Section~\ref{sec:conc}; it also
 ran exact finite checks of the Cantor geometry and of the eigenvector identities. A second Codex session of the same
-model, given only the statement and the proof, audited it line by line, rederived the Fourier estimate by a second
-method, and asked for the hypothesis of infinitely many blocks to be stated. Claude Opus 5.5 (Anthropic) checked the
+model, given only the statement and the proof, audited it line by line and rederived the Fourier estimate by a second
+method. Claude Opus 5.5 (Anthropic) checked the
 proof again, checked the statements cited from \cite{BGMM,DFGP,HeR} against their sources, added the periodic points,
 and wrote the present text and the open problems; a second Claude Opus 5.5 session read the text independently. These checks are not a
 formal verification; no proof assistant was used. The construction of the operator follows De la Rosa, Frerick,
